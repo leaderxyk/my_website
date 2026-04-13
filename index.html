@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="浅粉色静态导航页" />
+    <title>导航</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="top">
+        <div class="brand">
+          <h1 class="title" id="siteTitle">导航</h1>
+          <p class="tagline" id="tagline" aria-live="polite"></p>
+        </div>
+        <div class="header-actions">
+          <label class="theme-picker" for="themeSelect">
+            <span class="visually-hidden">选择主题</span>
+            <select class="theme-select" id="themeSelect" title="选择主题">
+              <option value="light-purple">浅紫</option>
+              <option value="white">白</option>
+              <option value="light-blue">浅蓝</option>
+              <option value="light-pink">浅粉</option>
+              <option value="dark">深色</option>
+            </select>
+          </label>
+          <button type="button" class="icon-btn" id="helpBtn" title="快捷键（按 ?）">
+            快捷键
+          </button>
+        </div>
+      </header>
+
+      <section class="search-block" aria-label="搜索与 AI">
+        <p class="block-label">网页搜索</p>
+        <div
+          class="engine-row"
+          id="engineRow"
+          role="tablist"
+          aria-label="选择搜索引擎"
+        ></div>
+
+        <div class="ai-assist-wrap" id="aiAssistWrap">
+          <p class="block-label" id="aiAssistHeading">
+            AI 助手
+            <span class="block-label-hint">共用下方输入框；问 AI 在新标签页打开</span>
+          </p>
+          <div
+            class="engine-row ai-provider-row"
+            id="aiProviderRow"
+            role="tablist"
+            aria-label="选择 AI 服务"
+          ></div>
+          <p class="ai-feedback" id="aiFeedback" role="status" aria-live="polite"></p>
+        </div>
+
+        <form class="search" id="searchForm" role="search" autocomplete="off">
+          <label class="visually-hidden" for="searchInput">搜索或向 AI 提问</label>
+          <input
+            type="search"
+            id="searchInput"
+            name="q"
+            placeholder="输入关键词或向 AI 提问…（/ 聚焦 · Ctrl+Enter 问 AI）"
+            enterkeyhint="search"
+          />
+          <button type="submit" class="search-submit">网页搜索</button>
+          <button type="button" class="search-ai" id="aiAskBtn">
+            问 AI
+          </button>
+        </form>
+      </section>
+
+      <p class="daily-quote" id="dailyQuote" hidden></p>
+
+      <section class="weather card" aria-labelledby="weatherTitle">
+        <div class="weather-head">
+          <h2 class="card-title weather-title" id="weatherTitle">天气预报</h2>
+          <button type="button" class="icon-btn weather-refresh" id="weatherRefresh">
+            刷新
+          </button>
+        </div>
+        <p class="weather-status" id="weatherStatus" role="status" aria-live="polite">
+          正在获取天气...
+        </p>
+        <div class="weather-current" id="weatherCurrent" hidden>
+          <p class="weather-temp" id="weatherTemp">--°C</p>
+          <p class="weather-desc" id="weatherDesc"></p>
+          <p class="weather-location" id="weatherLocation"></p>
+        </div>
+        <ul class="weather-forecast" id="weatherForecast"></ul>
+      </section>
+
+      <section class="custom-links card" aria-labelledby="customLinkTitle">
+        <h2 class="card-title" id="customLinkTitle">自定义超链接</h2>
+        <form class="custom-link-form" id="customLinkForm" autocomplete="off">
+          <label class="visually-hidden" for="customLinkTitleInput">链接名称</label>
+          <input
+            id="customLinkTitleInput"
+            class="custom-link-input"
+            type="text"
+            maxlength="60"
+            placeholder="链接名称，例如：Notion"
+            required
+          />
+          <label class="visually-hidden" for="customLinkUrlInput">链接地址</label>
+          <input
+            id="customLinkUrlInput"
+            class="custom-link-input"
+            type="url"
+            maxlength="300"
+            placeholder="https://..."
+            required
+          />
+          <label class="visually-hidden" for="customLinkCategorySelect">分类</label>
+          <select id="customLinkCategorySelect" class="custom-link-select"></select>
+          <label class="visually-hidden" for="customLinkNewCategoryInput">新分类（可选）</label>
+          <input
+            id="customLinkNewCategoryInput"
+            class="custom-link-input"
+            type="text"
+            maxlength="40"
+            placeholder="新分类（可选）"
+            list="customCategoryList"
+          />
+          <datalist id="customCategoryList"></datalist>
+          <button type="submit" class="search-submit custom-link-submit">添加链接</button>
+        </form>
+        <p class="custom-link-msg" id="customLinkMsg" role="status" aria-live="polite"></p>
+      </section>
+
+      <main class="main">
+        <div class="categories" id="categories" aria-label="书签分类"></div>
+      </main>
+
+      <section class="news card" aria-labelledby="newsTitle">
+        <div class="news-head">
+          <h2 class="card-title news-title" id="newsTitle">今日新闻</h2>
+          <button type="button" class="icon-btn news-refresh" id="newsRefresh">
+            刷新
+          </button>
+        </div>
+        <p class="news-status" id="newsStatus" role="status" aria-live="polite">
+          正在获取新闻...
+        </p>
+        <ul class="news-list" id="newsList"></ul>
+      </section>
+
+      <footer class="footer">
+        <div class="footer-inner">
+          <span id="clock" aria-live="polite"></span>
+          <a
+            href="birthday.html"
+            class="birthday-link"
+            title="生日祝福"
+            aria-label="打开生日祝福页"
+            >♡</a
+          >
+        </div>
+      </footer>
+    </div>
+
+    <div
+      class="modal"
+      id="helpModal"
+      hidden
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="helpTitle"
+    >
+      <div class="modal-backdrop" data-close-modal tabindex="-1"></div>
+      <div class="modal-panel card">
+        <div class="modal-head">
+          <h2 id="helpTitle" class="modal-title">快捷键</h2>
+          <button
+            type="button"
+            class="modal-close"
+            id="helpClose"
+            aria-label="关闭"
+          >
+            ×
+          </button>
+        </div>
+        <ul class="shortcut-list">
+          <li><kbd>/</kbd> 聚焦搜索框</li>
+          <li><kbd>Ctrl</kbd> + <kbd>Enter</kbd> 使用当前 AI 服务提问（新标签）</li>
+          <li><kbd>?</kbd> 打开本说明</li>
+          <li><kbd>Esc</kbd> 关闭本窗口</li>
+        </ul>
+      </div>
+    </div>
+
+    <script src="bookmarks.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

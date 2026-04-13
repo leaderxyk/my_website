@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="生日祝福" />
+    <title>生日快乐</title>
+    <link rel="stylesheet" href="birthday.css" />
+  </head>
+  <body class="b-page">
+    <canvas id="confettiLayer" class="b-confetti" aria-hidden="true"></canvas>
+
+    <div class="b-wrap">
+      <a class="b-back" href="index.html">← 返回导航</a>
+
+      <header class="b-hero">
+        <div class="b-hero-bg" aria-hidden="true">
+          <span class="b-blob b-blob--1"></span>
+          <span class="b-blob b-blob--2"></span>
+          <span class="b-blob b-blob--3"></span>
+          <span class="b-heart-float" aria-hidden="true">♥</span>
+          <span class="b-heart-float b-heart-float--2" aria-hidden="true">♡</span>
+        </div>
+        <p class="b-kicker">今天也要闪闪发光</p>
+        <h1 class="b-title">生日快乐</h1>
+        <p class="b-sub">写下一句祝福 · 接住掉落的小爱心 · 一起撒花庆祝</p>
+      </header>
+
+      <section class="b-card" aria-labelledby="wishHeading">
+        <h2 id="wishHeading" class="b-card-title">写一句祝福</h2>
+        <p class="b-card-hint">内容仅保存在本机浏览器，不会上传到网络。</p>
+        <label class="b-label" for="wishName">昵称（可选）</label>
+        <input
+          id="wishName"
+          class="b-input"
+          type="text"
+          maxlength="40"
+          autocomplete="nickname"
+          placeholder="例如：小陈"
+        />
+        <label class="b-label" for="wishText">祝福语</label>
+        <textarea
+          id="wishText"
+          class="b-textarea"
+          rows="4"
+          maxlength="2000"
+          placeholder="愿你新的一岁，温柔坚定，万事胜意～"
+        ></textarea>
+        <div class="b-actions">
+          <button type="button" class="b-btn b-btn--primary" id="wishSave">
+            保存祝福
+          </button>
+        </div>
+        <p class="b-msg" id="wishMsg" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="b-card" aria-labelledby="wallHeading">
+        <div class="b-card-head">
+          <h2 id="wallHeading" class="b-card-title">祝福墙</h2>
+          <button type="button" class="b-btn b-btn--ghost" id="wishClearAll">
+            清空全部
+          </button>
+        </div>
+        <ul class="b-wall" id="wishList"></ul>
+        <p class="b-empty" id="wishEmpty">还没有祝福，来写第一条吧～</p>
+      </section>
+
+      <section class="b-card" aria-labelledby="fxHeading">
+        <h2 id="fxHeading" class="b-card-title">庆祝一下</h2>
+        <p class="b-card-hint">点击撒花，短时特效；频繁点击会自动节流。</p>
+        <button type="button" class="b-btn b-btn--party" id="celebrateBtn">
+          撒花庆祝
+        </button>
+      </section>
+
+      <section class="b-card b-card--game" aria-labelledby="gameHeading">
+        <h2 id="gameHeading" class="b-card-title">接爱心 · 小游戏</h2>
+        <p class="b-card-hint">
+          45 秒内移动篮子接住爱心；键盘 ← → 或 A / D，手机上左右拖动画面底部区域。
+        </p>
+        <div class="b-game-bar">
+          <span>得分 <strong id="gameScore">0</strong></span>
+          <span>剩余 <strong id="gameTimer">45</strong> 秒</span>
+        </div>
+        <div class="b-game-frame" id="gameFrame">
+          <canvas id="gameCanvas" class="b-game-canvas" width="480" height="270"
+            >你的浏览器不支持 Canvas。</canvas
+          >
+        </div>
+        <div class="b-actions">
+          <button type="button" class="b-btn b-btn--primary" id="gameStartBtn">
+            开始游戏
+          </button>
+        </div>
+        <p class="b-msg" id="gameMsg" role="status" aria-live="polite"></p>
+      </section>
+
+      <footer class="b-foot">
+        <a href="index.html">返回导航首页</a>
+      </footer>
+    </div>
+
+    <script src="birthday.js"></script>
+  </body>
+</html>
